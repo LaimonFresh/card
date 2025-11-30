@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Репетитор английского — Магия слов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto+Slab:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f1022; /* deep night */
+      --accent1:#6EE7C7; /* mint */
+      --accent2:#FFD166; /* gold */
+      --magenta:#FF6B9A;
+      --glass: rgba(255,255,255,0.06);
+      --card: rgba(255,255,255,0.04);
+      --glass-strong: rgba(255,255,255,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Montserrat',system-ui,Arial,sans-serif;background: url('fantastic_beasts_animation.gif') center/cover no-repeat fixed; color:#fff;}
+    a{color:inherit}
+    /* magical particle background */
+    .scene{position:relative;overflow:hidden;min-height:100vh;padding:48px 24px;}
+    .stars{position:absolute;inset:0;pointer-events:none;}
+    .star{position:absolute;border-radius:50%;background:linear-gradient(180deg,#fff,#fff4);opacity:0.9;animation:float 8s infinite ease-in-out;filter:drop-shadow(0 0 6px rgba(255,255,255,0.12))}
+    @keyframes float{0%{transform:translateY(0) scale(1)}50%{transform:translateY(-20px) scale(0.9)}100%{transform:translateY(0) scale(1)}}
+
+    /* layout */
+    .container{max-width:1100px;margin:0 auto;position:relative;z-index:2}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:68px;height:68px;background:linear-gradient(135deg,var(--accent1),var(--magenta));border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+    .logo svg{width:42px;height:42px;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.35))}
+    h1{font-family:'Roboto Slab',serif;margin:0;font-size:24px;line-height:1}
+    p.lead{margin:4px 0 0;font-size:13px;opacity:0.9}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:36px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:28px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,0.6);backdrop-filter: blur(6px);}
+
+    .pitch h2{margin:0;font-size:36px;color:var(--accent2);text-shadow:0 6px 20px rgba(0,0,0,0.6)}
+    .pitch p{margin:12px 0 0;font-size:16px;color:#f6f6f8}
+    .features{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .pill{padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,0.025),rgba(255,255,255,0.02));font-weight:600;font-size:13px}
+
+    .cta{display:flex;gap:12px;margin-top:20px}
+    .btn{padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#06121a;box-shadow:0 10px 30px rgba(109,229,201,0.12);}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.12);color:#fff}
+
+    /* right column: contact card */
+    .contact-card{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));}
+    .tutor{display:flex;gap:14px;align-items:center}
+    .photo{width:88px;height:88px;border-radius:14px;background:linear-gradient(135deg,var(--magenta),var(--accent1));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:28px}
+    .meta small{opacity:0.9}
+    .contact-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+    .contact-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--card)}
+    .contact-item svg{width:20px;height:20px;opacity:0.95}
+
+    /* services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+    .service{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);min-height:120px}
+    .service h4{margin:0 0 8px}
+    .price{font-weight:700;color:var(--accent2)}
+
+    /* testimonials */
+    .testimonials{margin-top:26px;display:flex;gap:12px;overflow:auto;padding-bottom:6px}
+    .quote{min-width:240px;padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(0,0,0,0.02))}
+
+    footer{margin-top:36px;padding:18px 0;color:#dcdcdc;opacity:0.9}
+
+    /* responsive */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .services{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:640px){
+      header{flex-direction:column;align-items:flex-start}
+      .services{grid-template-columns:1fr}
+    }
+
+    /* subtle floating beasts silhouettes using CSS mask */
+    .beast{position:absolute;right:-8%;top:8%;width:44vw;height:44vw;max-width:720px;max-height:720px;opacity:0.07;transform:rotate(-12deg);filter:blur(2px);background:linear-gradient(180deg,var(--magenta),var(--accent1));mask-image:radial-gradient(circle at 20% 20%,rgba(0,0,0,1),rgba(0,0,0,0.9));clip-path: path('M10,30 C50,5 90,5 130,30 C150,60 130,80 110,90 C80,110 40,110 10,90 Z');}
+
+    /* small micro-interactions */
+    .btn:active{transform:translateY(1px)}
+
+    /* focus styles */
+    input,textarea{outline:none}
+    .sr-only{position:absolute;left:-9999px}
+  </style>
+<style>
+/* Магическая пыль */
+@keyframes sparkle {
+  0% {opacity: 0; transform: translateY(0) scale(1);} 
+  50% {opacity: 1; transform: translateY(-20px) scale(1.3);} 
+  100% {opacity: 0; transform: translateY(0) scale(1);} 
+}
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+  animation: sparkle 3s infinite ease-in-out;
+}
+
+/* Силуэты магических существ */
+.creature-shadow {
+  position: absolute;
+  width: 200px;
+  opacity: 0.15;
+  animation: float 12s ease-in-out infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-25px); }
+  100% { transform: translateY(0); }
+}
+
+/* Кинематографический фон */
+body {
+  background: radial-gradient(circle at center, #1b1e2f, #0d0f17 70%) fixed;
+  overflow-x: hidden;
+}
+
+/* Ховер-эффекты */
+button, a, .service, .quote {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+button:hover, a:hover, .service:hover, .quote:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+}
+</style>
+</head>
+<body>
+<div class="sparkle" style="left:10%; top:20%; animation-delay:0s"></div>
+<div class="sparkle" style="left:40%; top:60%; animation-delay:1s"></div>
+<div class="sparkle" style="left:70%; top:30%; animation-delay:2s"></div>
+
+<img src="creature1.png" class="creature-shadow" style="left:5%; bottom:10%;">
+<img src="creature2.png" class="creature-shadow" style="right:5%; top:15%;">
+
+  <div class="scene">
+    <div class="stars" aria-hidden="true">
+      <!-- scattered sparkles -->
+      <div class="star" style="width:6px;height:6px;left:8%;top:12%;animation-duration:9s"></div>
+      <div class="star" style="width:5px;height:5px;left:18%;top:42%;animation-duration:6s"></div>
+      <div class="star" style="width:8px;height:8px;left:32%;top:22%;animation-duration:10s"></div>
+      <div class="star" style="width:4px;height:4px;left:66%;top:14%;animation-duration:7s"></div>
+      <div class="star" style="width:5px;height:5px;left:78%;top:60%;animation-duration:11s"></div>
+      <div class="star" style="width:7px;height:7px;left:54%;top:80%;animation-duration:8s"></div>
+    </div>
+
+    <div class="beast" aria-hidden="true"></div>
+
+    <div class="container">
+      <header>
+  <div class="teacher-photo mt-6 mb-6 text-center">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAQFBAYFBQYJBgUGCQsIBgYICwwKCgsKCgwQDAwMDAwMEAwODxAPDgwTExQUExMc" alt="Елена Троянская" class="mx-auto rounded-2xl shadow-2xl w-48 h-48 object-cover border-4 border-white border-opacity-40">
+  </div>
+<div class="brand">
+          <div class="logo" aria-hidden="true">
+            <!-- stylized wand + spark -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+              <path d="M2 21l19-19" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+              <circle cx="17" cy="6" r="1.6" fill="#FFF7" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-4xl font-bold mb-2">Елена Троянская</h1>
+            <p class="lead">Индивидуальные занятия | Подготовка к экзаменам | Разговорная практика</p>
+          </div>
+        </div>
+        <nav>
+          <a href="#services" class="pill">Уроки</a>
+          <a href="#testimonials" class="pill">Отзывы</a>
+          <a href="#contact" class="pill">Контакты</a>
+        </nav>
+      </header>
+
+      <main class="hero">
+        <section class="card pitch">
+          <h2>Освой английский с волшебным настроем ✨</h2>
+          <p>Я — опытный преподаватель английского языка. Помогаю с грамматикой, разговорной речью, подготовкой к IELTS и экзаменам. Уроки интерактивные, яркие и увлекательные — как мир фантастических тварей.</p>
+
+          <div class="features">
+            <span class="pill">Онлайн / офлайн</span>
+            <span class="pill">Адаптированная программа</span>
+            <span class="pill">Материалы в подарок</span>
+            <span class="pill">Первое занятие - диагностика</span>
+          </div>
+
+          <div class="cta">
+            <a class="btn btn-primary" href="#contact" role="button">Записаться на урок</a>
+            <a class="btn btn-outline" href="#pricing">Цены</a>
+          </div>
+
+          <div class="services" id="services" aria-labelledby="services-title">
+            <article class="service">
+              <h4>Индивидуальные занятия</h4>
+              <p>Персональная программа, фокус на слабых навыках, гибкое расписание.</p>
+              <div class="price">От 1500 ₽ / 60 мин</div>
+            </article>
+            <article class="service">
+              <h4>Подготовка к международным экзаменам</h4>
+              <p>Полная подготовка к IELTS/TOEFL: стратегия, практика и симуляции.</p>
+              <div class="price">От 2500 ₽ / 60 мин</div>
+            </article>
+            <article class="service">
+              <h4>Групповые занятия (мини‑группы до 6 чел.)</h4>
+              <p>Игровая и структурированная работа в мини‑группах. Абонементы на месяц.</p>
+              <div class="price">От 6000 ₽ / мес (абонемент)</div>
+            </article>
+          </div>
+
+            </article>
+            <article class="service">
+              <h4>IELTS / TOEFL</h4>
+              <p>Тренируем части, стратегию и тайм-менеджмент — повышаем баллы.</p>
+              <div class="price">От 1500 ₽ / 60 мин</div>
+            </article>
+            <article class="service">
+              <h4>Английский для работы</h4>
+              <p>Email, презентации, собеседования — всё, чтобы сиять на работе.</p>
+              <div class="price">От 1400 ₽ / 60 мин</div>
+            </article>
+          </div>
+
+          <div id="testimonials" class="testimonials">
+            <div class="quote">
+              <strong>Ольга, мама первоклассника</strong>
+              <p>Мой сын научился читать по-английски за 3 месяца — уроки были интересными и понятными. Результат — отличная оценка и уверенность в себе.</p>
+            </div>
+            <div class="quote">
+              <strong>Елена, мама второклассницы</strong>
+              <p>Благодаря курсу по базовой грамматике дочка стала лучше понимать школьную программу и перестала плакать перед контрольными.</p>
+            </div>
+            <div class="quote">
+              <strong>Ирина, мама ученика 3 класса</strong>
+              <p>Отличная подача материала — ребёнок с радостью приходит на занятия. Видны заметные успехи в чтении и словарном запасе.</p>
+            </div>
+            <div class="quote">
+              <strong>Светлана, мама</strong>
+              <p>Пробный курс чтения дал прочную базу — теперь ребёнок читает короткие тексты и понимает смысл.</p>
+            </div>
+            <div class="quote">
+              <strong>Татьяна, родитель</strong>
+              <p>Замечательный педагог: индивидуальный подход и тёплая атмосфера. Рекомендую всем родителям младших школьников.</p>
+            </div>
+            <div class="quote">
+              <strong>Алексей, папа</strong>
+              <p>Курс базовой грамматики помог быстро закрыть пробелы — теперь сын лучше справляется с уроками в школе.</p>
+            </div>
+          </div>
+            <div class="quote">
+              <strong>Иван, профессионал</strong>
+              <p>Помогли подготовиться к собеседованию — получил должность!</p>
+            </div>
+            <div class="quote">
+              <strong>Мария, школьница</strong>
+              <p>Уроки яркие и веселые — больше не боюсь английского.</p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="contact-card card" id="contact" aria-labelledby="contact-title">
+          <div class="tutor">
+            <div class="photo">М</div>
+            <div class="meta">
+              <div style="display:flex;gap:6px;align-items:center"><strong>Елена Троянская</strong><small> — репетитор</small></div>
+              <small>Опыт: 8 лет • Сертификат CELTA</small>
+            </div>
+          </div>
+
+          <div class="contact-list" style="margin-top:14px">
+            <div class="contact-item"><svg viewBox="0 0 24 24" fill="none"><path d="M3 8.5C3 6.57 4.57 5 6.5 5h11C19.43 5 21 6.57 21 8.5v7C21 17.43 19.43 19 17.5 19h-11C4.57 19 3 17.43 3 15.5v-7Z" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Email</strong><br/><small>elena@example.com</small></div></div>
+            <div class="contact-item"><svg viewBox="0 0 24 24" fill="none"><path d="M22 16.92V21a1 1 0 0 1-1.11 1 19 19 0 0 1-8.63-3.07 19 19 0 0 1-6-6A19 19 0 0 1 2 3.11 1 1 0 0 1 3 2h4.09a1 1 0 0 1 1 .75c.12.57.33 1.13.61 1.66a1 1 0 0 1-.24 1.07l-1.22 1.22a16 16 0 0 0 6 6l1.22-1.22a1 1 0 0 1 1.07-.24c.53.28 1.09.49 1.66.61a1 1 0 0 1 .75 1V21z" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Телефон</strong><br/><small>+7 (999) 123-45-67</small></div></div>
+            <div class="contact-item"><svg viewBox="0 0 24 24" fill="none"><path d="M21 10a8 8 0 1 1-6.32-7.9" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2v6h-6" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Запись</strong><br/><small><a href="mailto:elena@example.com?subject=Запись%20на%20урок">Написать на почту</a></small></div></div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:12px 0">
+
+          <div style="display:flex;gap:8px;flex-direction:column">
+            <a class="btn btn-primary" href="mailto:elena@example.com?subject=Первое%20знакомство">Заказать диагностику</a>
+            <a class="btn btn-outline" href="#pricing">Смотреть тарифы</a>
+          </div>
+
+          <small style="display:block;margin-top:12px;opacity:0.85">Онлайн по Zoom / Google Meet. Пробный урок — 30 минут.</small>
+        </aside>
+      </main>
+
+      <footer>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>© Елена Троянская — Преподаватель английского • Готовлю к IELTS, TOEFL и школьным экзаменам<strong>Елена Троянская</strong> — Преподаватель английского • <small>Готовлю к IELTS, TOEFL и школьным экзаменам</small></div>
+          
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Simple smooth scroll for anchor buttons
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          const el = document.querySelector(href);
+          if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'center'}); }
+        }
+      });
+    });
+  </script>
+  <section id="signup" class="p-8 bg-white bg-opacity-20 rounded-xl shadow-xl mt-8">
+    <h2>Записаться на урок</h2>
+    <form>
+      <label>Ваше имя:<br><input type="text" name="name" required class="w-full p-2 rounded"></label><br><br>
+      <label>Email:<br><input type="email" name="email" required class="w-full p-2 rounded"></label><br><br>
+      <label>Выберите формат занятий:<br>
+        <select name="format" class="w-full p-2 rounded">
+          <option>Индивидуальные занятия — от 1500 руб.</option>
+          <option>Подготовка к международным экзаменам — от 2500 руб.</option>
+          <option>Групповые занятия (мини‑группы до 6 человек) — абонементы от 6000 ₽/мес.</option>
+        </select>
+      </label><br><br>
+      <label>
+        <input type="checkbox" required>
+        Согласие с офертой, политикой конфиденциальности и обработкой персональных данных
+      </label><br><br>
+      <button type="submit" class="p-3 bg-purple-700 hover:bg-purple-800 rounded-xl text-white font-bold w-full">Отправить заявку</button>
+    </form>
+  </section>
+
+  <section id="schedule" class="p-8 bg-white bg-opacity-20 rounded-xl shadow-xl mt-8">
+    <h2>Расписание</h2>
+    <ul>
+      <li>Пн–Пт: 10:00 – 20:00</li>
+      <li>Сб: 11:00 – 17:00</li>
+      <li>Вс: выходной</li>
+    </ul>
+  </section>
+
+  <section id="contacts" class="p-8 bg-white bg-opacity-20 rounded-xl shadow-xl mt-8 mb-8">
+    <h2>Контакты</h2>
+    <p>Email: elena@example.com</p>
+    
+    <p>Телефон: +7 (900) 000-00-00</p>
+  </section>
+
+</body>
+</html>
